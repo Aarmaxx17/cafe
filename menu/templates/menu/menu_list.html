@@ -1,29 +1,122 @@
-    <!-- Add Product Form Card -->
-    <div class="add-product-card">
-        <div class="add-form-header">
-            <span>+</span> Add New Menu Item
+{% extends 'menu/base.html' %}
+
+{% block content %}
+    <div class="items-card">
+        <!-- Top Header with Add Item Button -->
+        <div class="card-top-bar">
+            <h2 class="section-heading">Cafe Items</h2>
+            <button type="button" class="btn btn-add" onclick="openAddModal()">Add Item</button>
         </div>
-        <form method="POST" class="add-form-grid">
-            {% csrf_token %}
-            <div class="field-group">
-                <label class="field-label">Product Name</label>
-                <input type="text" name="name" class="cafe-input" placeholder="e.g., Iced Caramel Latte" required>
-            </div>
-            <div class="field-group">
-                <label class="field-label">Price (₹)</label>
-                <input type="number" step="0.01" min="0" name="price" class="cafe-input" placeholder="e.g., 160" required>
-            </div>
-            <div class="field-group">
-                <label class="field-label">Category</label>
-                <select name="category" class="cafe-select" required>
-                    <option value="Veg">🟢 Veg</option>
-                    <option value="Non-Veg">🔴 Non-Veg</option>
-                </select>
-            </div>
-            <div class="field-group">
-                <label class="field-label">Description</label>
-                <input type="text" name="description" class="cafe-input" placeholder="Short description (optional)">
-            </div>
-            <button type="submit" class="btn-add-cafe">+ Add Product</button>
-        </form>
+
+        <!-- Veg / Non-Veg Filter Tabs -->
+        <div class="filter-group">
+            <a href="?category=All" class="filter-pill {% if selected == 'All' %}active-all{% endif %}">
+                All ({{ total_count }})
+            </a>
+            <a href="?category=Veg" class="filter-pill {% if selected == 'Veg' %}active-veg{% endif %}">
+                🟢 Veg ({{ veg_count }})
+            </a>
+            <a href="?category=Non-Veg" class="filter-pill {% if selected == 'Non-Veg' %}active-nonveg{% endif %}">
+                🔴 Non-Veg ({{ nonveg_count }})
+            </a>
+        </div>
+
+        <!-- Cafe Items Table -->
+        <div class="table-wrap">
+            <table class="cafe-table">
+                <thead>
+                    <tr>
+                        <th style="width: 8%;">ID</th>
+                        <th style="width: 32%;">Item Name</th>
+                        <th style="width: 20%;">Price</th>
+                        <th style="width: 20%;">Category</th>
+                        <th style="width: 20%;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ item.name }}</td>
+                        <td>₹{{ item.price }}</td>
+                        <td>{{ item.category|lower }}</td>
+                        <td>
+                            <button type="button" class="btn btn-edit"
+                                onclick="openEditModal('{{ item.id }}', '{{ item.name|escapejs }}', '{{ item.price }}', '{{ item.category }}')">
+                                Edit
+                            </button>
+                            <a href="{% url 'delete_item' item.id %}" class="btn btn-delete"
+                               onclick="return confirm('Delete {{ item.name }}?');">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 2rem; color: #6B7280;">
+                            No cafe items added yet. Click <strong>Add Item</strong> at the top right to get started.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
+
+    <!-- Add / Edit Item Popup Modal -->
+    <div id="itemModal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modalTitle" style="font-size: 1.15rem;">Add Cafe Item</h3>
+                <button type="button" onclick="closeModal()" style="background: none; border: none; font-size: 1.3rem; cursor: pointer;">&times;</button>
+            </div>
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="item_id" id="itemId">
+                <div class="form-field">
+                    <label>Item Name</label>
+                    <input type="text" name="name" id="itemName" placeholder="e.g., Veg Pizza" required>
+                </div>
+                <div class="form-field">
+                    <label>Price (₹)</label>
+                    <input type="number" step="0.01" min="0" name="price" id="itemPrice" placeholder="e.g., 150.00" required>
+                </div>
+                <div class="form-field">
+                    <label>Category</label>
+                    <select name="category" id="itemCategory" required>
+                        <option value="Veg">Veg</option>
+                        <option value="Non-Veg">Non-Veg</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-cancel" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-add">Save Item</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openAddModal() {
+            document.getElementById('modalTitle').innerText = 'Add Cafe Item';
+            document.getElementById('itemId').value = '';
+            document.getElementById('itemName').value = '';
+            document.getElementById('itemPrice').value = '';
+            document.getElementById('itemCategory').value = 'Veg';
+            document.getElementById('itemModal').classList.add('open');
+        }
+
+        function openEditModal(id, name, price, category) {
+            document.getElementById('modalTitle').innerText = 'Edit Cafe Item';
+            document.getElementById('itemId').value = id;
+            document.getElementById('itemName').value = name;
+            document.getElementById('itemPrice').value = price;
+            document.getElementById('itemCategory').value = category;
+            document.getElementById('itemModal').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('itemModal').classList.remove('open');
+        }
+    </script>
+{% endblock %}
