@@ -26,11 +26,13 @@
             display: flex;
             flex-direction: column;
         }
-        .container { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+        .container { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 1.25rem; }
+
+        /* Hero Banner */
         .cafe-hero {
             background: linear-gradient(135deg, #2C1E16 0%, #4A3222 100%);
             color: #FAF6F0;
-            padding: 3.2rem 1rem 3.5rem;
+            padding: 3rem 1rem 4.5rem;
             text-align: center;
             border-bottom-left-radius: 32px;
             border-bottom-right-radius: 32px;
@@ -47,6 +49,98 @@
         }
         .cafe-title { font-family: Georgia, serif; font-size: 2.5rem; margin-bottom: 0.4rem; }
         .cafe-tagline { opacity: 0.85; font-size: 1rem; }
+
+        /* Aesthetic Floating Add Product Card */
+        .add-product-card {
+            background: var(--cafe-card);
+            border: 1px solid var(--cafe-border);
+            border-radius: 22px;
+            padding: 1.6rem 1.8rem;
+            margin-top: -2.6rem;
+            box-shadow: 0 14px 32px rgba(44, 30, 22, 0.1);
+            position: relative;
+        }
+        .add-form-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #7C6354;
+            margin-bottom: 1.1rem;
+        }
+        .add-form-header span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #FDF4EB;
+            color: var(--cafe-caramel);
+            font-size: 1rem;
+        }
+        .add-form-grid {
+            display: grid;
+            grid-template-columns: 2fr 1.1fr 1.2fr 2fr auto;
+            gap: 0.85rem;
+            align-items: end;
+        }
+        @media (max-width: 820px) {
+            .add-form-grid { grid-template-columns: 1fr; }
+        }
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+        .field-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #6B584C;
+            padding-left: 2px;
+        }
+        .cafe-input, .cafe-select {
+            width: 100%;
+            height: 44px;
+            padding: 0 0.95rem;
+            border: 1.5px solid #E2D6C5;
+            border-radius: 12px;
+            background: #FCFBF9;
+            font-family: inherit;
+            font-size: 0.92rem;
+            color: var(--cafe-espresso);
+            outline: none;
+            transition: all 0.2s ease;
+        }
+        .cafe-input::placeholder { color: #A69588; }
+        .cafe-input:focus, .cafe-select:focus {
+            border-color: var(--cafe-caramel);
+            background: #FFFFFF;
+            box-shadow: 0 0 0 3.5px rgba(198, 125, 59, 0.16);
+        }
+        .btn-add-cafe {
+            height: 44px;
+            background: linear-gradient(135deg, var(--cafe-caramel) 0%, var(--cafe-caramel-dark) 100%);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 12px;
+            padding: 0 1.45rem;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(198, 125, 59, 0.28);
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+            white-space: nowrap;
+        }
+        .btn-add-cafe:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(198, 125, 59, 0.38);
+        }
+
+        /* Filter Bar */
         .filter-bar {
             display: flex; flex-wrap: wrap; justify-content: space-between;
             align-items: center; gap: 1rem; margin: 2rem 0 1.5rem;
@@ -62,6 +156,8 @@
         .filter-pill.active-all { background: var(--cafe-espresso); border-color: var(--cafe-espresso); color: #FFFFFF; }
         .filter-pill.active-veg { background: var(--veg-green); border-color: var(--veg-green); color: #FFFFFF; }
         .filter-pill.active-nonveg { background: var(--nonveg-red); border-color: var(--nonveg-red); color: #FFFFFF; }
+
+        /* Veg & Non-Veg FSSAI Icons */
         .diet-icon {
             width: 17px; height: 17px; border-radius: 4px;
             display: inline-flex; align-items: center; justify-content: center; background: #FFFFFF;
@@ -70,6 +166,8 @@
         .diet-icon.veg::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--veg-green); }
         .diet-icon.nonveg { border: 1.8px solid var(--nonveg-red); }
         .diet-icon.nonveg::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--nonveg-red); }
+
+        /* Menu Cards Grid */
         .menu-grid {
             display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 1.25rem; margin-bottom: 3rem;
@@ -112,7 +210,7 @@
         <div class="container">
             <span class="cafe-subtitle-pill">Freshly Brewed & Crafted</span>
             <h1 class="cafe-title">Aroma & Brew Cafe</h1>
-            <p class="cafe-tagline">Explore our signature Vegetarian & Non-Vegetarian Menu</p>
+            <p class="cafe-tagline">Curate & Browse Vegetarian & Non-Vegetarian Specialties</p>
         </div>
     </header>
 
