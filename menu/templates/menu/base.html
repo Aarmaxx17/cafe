@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Aroma & Brew — Cafe Menu{% endblock %}</title>
+    <style>
+        :root {
+            --cafe-bg: #FAF6F0;
+            --cafe-card: #FFFFFF;
+            --cafe-espresso: #2C1E16;
+            --cafe-caramel: #C67D3B;
+            --cafe-caramel-dark: #A66328;
+            --cafe-border: #EFE5D8;
+            --veg-green: #15803D;
+            --veg-bg: #ECFDF5;
+            --nonveg-red: #DC2626;
+            --nonveg-bg: #FEF2F2;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--cafe-bg);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--cafe-espresso);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .container { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+        .cafe-hero {
+            background: linear-gradient(135deg, #2C1E16 0%, #4A3222 100%);
+            color: #FAF6F0;
+            padding: 3.2rem 1rem 3.5rem;
+            text-align: center;
+            border-bottom-left-radius: 32px;
+            border-bottom-right-radius: 32px;
+            box-shadow: 0 10px 25px rgba(44, 30, 22, 0.15);
+        }
+        .cafe-subtitle-pill {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.12);
+            color: #F3D5B5;
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 0.75rem;
+        }
+        .cafe-title { font-family: Georgia, serif; font-size: 2.5rem; margin-bottom: 0.4rem; }
+        .cafe-tagline { opacity: 0.85; font-size: 1rem; }
+        .filter-bar {
+            display: flex; flex-wrap: wrap; justify-content: space-between;
+            align-items: center; gap: 1rem; margin: 2rem 0 1.5rem;
+        }
+        .filter-group { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+        .filter-pill {
+            border-radius: 50px; padding: 0.55rem 1.35rem; font-weight: 600;
+            font-size: 0.92rem; border: 1.5px solid #DFD3C3; background: #FFFFFF;
+            color: var(--cafe-espresso); text-decoration: none;
+            display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease;
+        }
+        .filter-pill:hover { border-color: var(--cafe-caramel); transform: translateY(-1px); }
+        .filter-pill.active-all { background: var(--cafe-espresso); border-color: var(--cafe-espresso); color: #FFFFFF; }
+        .filter-pill.active-veg { background: var(--veg-green); border-color: var(--veg-green); color: #FFFFFF; }
+        .filter-pill.active-nonveg { background: var(--nonveg-red); border-color: var(--nonveg-red); color: #FFFFFF; }
+        .diet-icon {
+            width: 17px; height: 17px; border-radius: 4px;
+            display: inline-flex; align-items: center; justify-content: center; background: #FFFFFF;
+        }
+        .diet-icon.veg { border: 1.8px solid var(--veg-green); }
+        .diet-icon.veg::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--veg-green); }
+        .diet-icon.nonveg { border: 1.8px solid var(--nonveg-red); }
+        .diet-icon.nonveg::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--nonveg-red); }
+        .menu-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.25rem; margin-bottom: 3rem;
+        }
+        .menu-card {
+            background: var(--cafe-card); border: 1px solid var(--cafe-border);
+            border-radius: 18px; padding: 1.4rem; display: flex; flex-direction: column;
+            justify-content: space-between; box-shadow: 0 6px 18px rgba(44, 30, 22, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .menu-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(44, 30, 22, 0.1); }
+        .menu-card.veg-card { border-left: 5px solid var(--veg-green); }
+        .menu-card.nonveg-card { border-left: 5px solid var(--nonveg-red); }
+        .badge-type {
+            display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem;
+            font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 6px;
+            margin-bottom: 0.75rem; width: fit-content;
+        }
+        .badge-veg { background: var(--veg-bg); color: var(--veg-green); }
+        .badge-nonveg { background: var(--nonveg-bg); color: var(--nonveg-red); }
+        .dish-name { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.45rem; }
+        .dish-desc { font-size: 0.88rem; color: #6B584C; line-height: 1.5; margin-bottom: 1.2rem; }
+        .card-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-top: 0.85rem; border-top: 1px solid var(--cafe-border);
+        }
+        .price-badge {
+            font-weight: 700; font-size: 1.05rem; color: var(--cafe-caramel-dark);
+            background: #FDF4EB; padding: 0.3rem 0.75rem; border-radius: 8px;
+        }
+        .status-text { font-size: 0.8rem; font-weight: 600; color: #15803D; }
+        footer {
+            margin-top: auto; text-align: center; padding: 1.25rem;
+            border-top: 1px solid var(--cafe-border); color: #7C6354; font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="cafe-hero">
+        <div class="container">
+            <span class="cafe-subtitle-pill">Freshly Brewed & Crafted</span>
+            <h1 class="cafe-title">Aroma & Brew Cafe</h1>
+            <p class="cafe-tagline">Explore our signature Vegetarian & Non-Vegetarian Menu</p>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        Aroma & Brew Cafe &bull; Freshly Crafted Daily
+    </footer>
+</body>
+</html>

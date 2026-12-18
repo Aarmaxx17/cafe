@@ -1,0 +1,39 @@
+{% extends 'menu/base.html' %}
+
+{% block content %}
+    <div class="filter-bar">
+        <div class="filter-group">
+            <a href="?category=All" class="filter-pill {% if selected == 'All' %}active-all{% endif %}">
+                All Menu ({{ total_count }})
+            </a>
+            <a href="?category=Veg" class="filter-pill {% if selected == 'Veg' %}active-veg{% endif %}">
+                <span class="diet-icon veg"></span> Veg ({{ veg_count }})
+            </a>
+            <a href="?category=Non-Veg" class="filter-pill {% if selected == 'Non-Veg' %}active-nonveg{% endif %}">
+                <span class="diet-icon nonveg"></span> Non-Veg ({{ nonveg_count }})
+            </a>
+        </div>
+        <span style="font-size: 0.88rem; color: #7C6354;">
+            Showing <strong>{{ items|length }}</strong> item{{ items|length|pluralize }}
+        </span>
+    </div>
+
+    <div class="menu-grid">
+        {% for item in items %}
+        <div class="menu-card {% if item.category == 'Veg' %}veg-card{% else %}nonveg-card{% endif %}">
+            <div>
+                <div class="badge-type {% if item.category == 'Veg' %}badge-veg{% else %}badge-nonveg{% endif %}">
+                    <span class="diet-icon {% if item.category == 'Veg' %}veg{% else %}nonveg{% endif %}"></span>
+                    {{ item.category }}
+                </div>
+                <h3 class="dish-name">{{ item.name }}</h3>
+                <p class="dish-desc">{{ item.description }}</p>
+            </div>
+            <div class="card-footer">
+                <span class="price-badge">₹{{ item.price }}</span>
+                <span class="status-text">&#9679; Available</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}
